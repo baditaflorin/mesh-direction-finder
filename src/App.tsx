@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Direction } from "./features/direction/Direction";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -26,7 +26,7 @@ function clampSlice(n: number): number {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [slice, setSlice] = useState(() => clampSlice(readNumber(STORAGE.slice, 1)));
   const [panoramaId, setPanoramaId] = useState(() =>
     readString(STORAGE.panorama, panoramas[0]?.id ?? "sunrise"),
